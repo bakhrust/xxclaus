@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "PlayerCloudProfile": {
+      "title": "PlayerCloudProfile",
+      "description": "Cross-device cloud backup for an XCLAUSE player's identity and progress.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player who owns this backup.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "description": "XCLAUSE server player ID linked to this cloud backup.",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown on leaderboards and chat.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "countryCode": {
+          "type": "string",
+          "description": "ISO-2 uppercase country code currently selected by the player.",
+          "minLength": 2,
+          "maxLength": 2,
+          "pattern": "^[A-Z]{2}$"
+        },
+        "totalTaps": {
+          "type": "integer",
+          "description": "Accumulated score taps synced from the server."
+        },
+        "bestCombo": {
+          "type": "integer",
+          "description": "Highest combo multiplier achieved (1 to 5)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the cloud backup was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the cloud backup was last updated."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "playerId",
+        "displayName",
+        "countryCode",
+        "totalTaps",
+        "bestCombo",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PlayerCloudProfile"
+      },
+      "description": "Private per-user cloud sync document keyed by Firebase Auth UID."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Global Santa",
+  "description": "Live multiplayer Christmas cartography game where players tap to call Santa's sleigh to their country, climb the global hold-time leaderboard, and chat live.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

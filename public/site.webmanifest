@@ -1,0 +1,16 @@
+{
+  "name": "xClaus — Call Santa to Your Country",
+  "short_name": "xClaus",
+  "description": "Tap together in real time to call Santa's sleigh to your country across 199 nations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060d1e",
+  "theme_color": "#060d1e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
